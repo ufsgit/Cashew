@@ -1,0 +1,36 @@
+import { Routes } from '@angular/router';
+import { CompanyManagementComponent } from './company-management/company-management.component';
+import { CompanyManagementAddComponent } from './company-management/company-management-add.component';
+import { WarehouseComponent } from './warehouse/warehouse.component';
+import { WarehouseAddComponent } from './warehouse/warehouse-add.component';
+import { ItemGroupComponent } from './item-group/item-group.component';
+import { ItemGroupAddComponent } from './item-group/item-group-add.component';
+import { ItemComponent } from './item/item.component';
+import { ItemAddComponent } from './item/item-add.component';
+import { ProductionProcessComponent } from './production-process/production-process.component';
+import { ProductionProcessAddComponent } from './production-process/production-process-add.component';
+import { AccountGroupsComponent } from './account-groups/account-groups.component';
+import { AccountGroupsAddComponent } from './account-groups/account-groups-add.component';
+import { ChartOfAccountsComponent } from './chart-of-accounts/chart-of-accounts.component';
+import { ChartOfAccountsAddComponent } from './chart-of-accounts/chart-of-accounts-add.component';
+import { UsersComponent } from './users/users.component';
+import { UsersAddComponent } from './users/users-add.component';
+
+export const MASTERS_ROUTES: Routes = [
+  { path: 'company', component: CompanyManagementComponent },
+  { path: 'company/add', component: CompanyManagementAddComponent },
+  { path: 'warehouse', component: WarehouseComponent },
+  { path: 'warehouse/add', component: WarehouseAddComponent },
+  { path: 'item-group', component: ItemGroupComponent },
+  { path: 'item-group/add', component: ItemGroupAddComponent },
+  { path: 'item', component: ItemComponent },
+  { path: 'item/add', component: ItemAddComponent },
+  { path: 'production-process', component: ProductionProcessComponent },
+  { path: 'production-process/add', component: ProductionProcessAddComponent },
+  { path: 'account-groups', component: AccountGroupsComponent },
+  { path: 'account-groups/add', component: AccountGroupsAddComponent },
+  { path: 'chart-of-accounts', component: ChartOfAccountsComponent },
+  { path: 'chart-of-accounts/add', component: ChartOfAccountsAddComponent },
+  { path: 'users', component: UsersComponent },
+  { path: 'users/add', component: UsersAddComponent },
+];

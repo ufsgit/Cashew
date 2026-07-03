@@ -1,0 +1,32 @@
+import { Routes } from '@angular/router';
+import { StockTransferComponent } from './stock-transfer/stock-transfer.component';
+import { StockTransferAddComponent } from './stock-transfer/stock-transfer-add.component';
+import { LotGenerationComponent } from './lot-generation/lot-generation.component';
+import { LotGenerationAddComponent } from './lot-generation/lot-generation-add.component';
+import { DamageComponent } from './damage/damage.component';
+import { DamageAddComponent } from './damage/damage-add.component';
+import { StockAdjustmentComponent } from './stock-adjustment/stock-adjustment.component';
+import { StockAdjustmentAddComponent } from './stock-adjustment/stock-adjustment-add.component';
+import { PackagingComponent } from './packaging/packaging.component';
+import { PackagingAddComponent } from './packaging/packaging-add.component';
+import { DispatchComponent } from './dispatch/dispatch.component';
+import { DispatchAddComponent } from './dispatch/dispatch-add.component';
+import { DeliveryComponent } from './delivery/delivery.component';
+import { DeliveryAddComponent } from './delivery/delivery-add.component';
+
+export const INVENTORY_ROUTES: Routes = [
+  { path: 'stock-transfer', component: StockTransferComponent },
+  { path: 'stock-transfer/add', component: StockTransferAddComponent },
+  { path: 'lot-generation', component: LotGenerationComponent },
+  { path: 'lot-generation/add', component: LotGenerationAddComponent },
+  { path: 'damage', component: DamageComponent },
+  { path: 'damage/add', component: DamageAddComponent },
+  { path: 'stock-adjustment', component: StockAdjustmentComponent },
+  { path: 'stock-adjustment/add', component: StockAdjustmentAddComponent },
+  { path: 'packaging', component: PackagingComponent },
+  { path: 'packaging/add', component: PackagingAddComponent },
+  { path: 'dispatch', component: DispatchComponent },
+  { path: 'dispatch/add', component: DispatchAddComponent },
+  { path: 'delivery', component: DeliveryComponent },
+  { path: 'delivery/add', component: DeliveryAddComponent },
+];

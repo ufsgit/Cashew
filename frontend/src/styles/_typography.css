@@ -1,0 +1,77 @@
+/* ============================================================
+   Cashew ERP — Typography
+   ============================================================ */
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap');
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  font-size: 13px;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  font-family: var(--font-family);
+  font-size: var(--font-size-base);
+  font-weight: var(--font-weight-normal);
+  color: var(--clr-text-primary);
+  background: var(--clr-bg-app);
+  line-height: 1.4;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow: hidden; /* ERP: no body scroll, scroll within panes */
+  user-select: none;
+}
+
+/* Allow text selection in inputs and data cells */
+input, textarea, .selectable {
+  user-select: text;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-weight: var(--font-weight-semi);
+  line-height: 1.2;
+  color: var(--clr-text-primary);
+}
+
+h1 { font-size: var(--font-size-xl); }
+h2 { font-size: var(--font-size-lg); }
+h3 { font-size: var(--font-size-md); }
+h4 { font-size: var(--font-size-base); }
+
+/* ── Monospace for amounts/codes ── */
+.mono { font-family: var(--font-mono); }
+.amount { font-family: var(--font-mono); text-align: right; }
+
+/* ── Label styles ── */
+.label-xs  { font-size: var(--font-size-xs);  color: var(--clr-text-label); }
+.label-sm  { font-size: var(--font-size-sm);  color: var(--clr-text-label); }
+.text-muted { color: var(--clr-text-muted); }
+.text-accent { color: var(--clr-text-accent); }
+.text-success { color: var(--clr-success-light); }
+.text-error   { color: var(--clr-error-light); }
+.text-warning { color: var(--clr-warning-light); }
+
+/* ── Screen title / voucher name ── */
+.screen-title {
+  font-size: var(--font-size-md);
+  font-weight: var(--font-weight-semi);
+  color: var(--clr-text-accent);
+  letter-spacing: 0.3px;
+  text-transform: uppercase;
+}
+
+/* ── Section header ── */
+.section-header {
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-semi);
+  color: var(--clr-text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.8px;
+  padding: var(--space-2) 0;
+}

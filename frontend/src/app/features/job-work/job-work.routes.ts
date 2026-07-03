@@ -1,0 +1,33 @@
+import { Routes } from '@angular/router';
+import { ExternalJobWorkComponent } from './external-job-work/external-job-work.component';
+import { ExternalJobWorkAddComponent } from './external-job-work/external-job-work-add.component';
+import { JobWorkIssueComponent } from './job-work-issue/job-work-issue.component';
+import { JobWorkIssueAddComponent } from './job-work-issue/job-work-issue-add.component';
+import { JobWorkReceiptComponent } from './receipt/job-work-receipt.component';
+import { JobWorkReceiptAddComponent } from './receipt/job-work-receipt-add.component';
+import { ContractorStockLedgerComponent } from './contractor-stock-ledger/contractor-stock-ledger.component';
+import { ContractorStockLedgerAddComponent } from './contractor-stock-ledger/contractor-stock-ledger-add.component';
+import { InternalJobWorkComponent } from './internal-job-work/internal-job-work.component';
+import { InternalJobWorkAddComponent } from './internal-job-work/internal-job-work-add.component';
+import { InternalTransferComponent } from './internal-transfer/internal-transfer.component';
+import { InternalTransferAddComponent } from './internal-transfer/internal-transfer-add.component';
+import { JobWorkSalesComponent } from './job-work-sales/job-work-sales.component';
+import { JobWorkSalesAddComponent } from './job-work-sales/job-work-sales-add.component';
+
+export const JOB_WORK_ROUTES: Routes = [
+  { path: 'external-job-work', component: ExternalJobWorkComponent },
+  { path: 'external-jobwork', component: ExternalJobWorkComponent },
+  { path: 'external-job-work/add', component: ExternalJobWorkAddComponent },
+  { path: 'issue', component: JobWorkIssueComponent },
+  { path: 'issue/add', component: JobWorkIssueAddComponent },
+  { path: 'receipt', component: JobWorkReceiptComponent },
+  { path: 'receipt/add', component: JobWorkReceiptAddComponent },
+  { path: 'contractor-stock-ledger', component: ContractorStockLedgerComponent },
+  { path: 'contractor-stock-ledger/add', component: ContractorStockLedgerAddComponent },
+  { path: 'internal', component: InternalJobWorkComponent },
+  { path: 'internal/add', component: InternalJobWorkAddComponent },
+  { path: 'internal-transfer', component: InternalTransferComponent },
+  { path: 'internal-transfer/add', component: InternalTransferAddComponent },
+  { path: 'sales', component: JobWorkSalesComponent },
+  { path: 'sales/add', component: JobWorkSalesAddComponent },
+];

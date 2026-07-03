@@ -1,0 +1,38 @@
+<app-master-list
+  pageTitle="Company Management"
+  pageDescription="Manage all companies, branches and financial years."
+  [summaryCards]="summaryCards()"
+  [data]="filteredCompanies()"
+  [columns]="companyColumns"
+  [loading]="loading()"
+  emptyMessage="No Companies Found"
+  emptySubMessage="Get started by creating your first company."
+  createButtonLabel="+ New Company"
+  (createClick)="newCompany()"
+  (view)="viewCompany($event)"
+  (edit)="editCompany($event)"
+  (delete)="deleteCompany($event)"
+  (rowClick)="viewCompany($event)">
+
+  <!-- FILTER BAR -->
+  <div toolbar class="filter-bar">
+    <input type="text" class="form-control" placeholder="Search Company..." [value]="searchTerm()" (input)="onSearch($event)">
+    <select class="form-control" (change)="onStatusFilter($event)">
+      <option value="">All Status</option>
+      <option value="Active">Active</option>
+      <option value="Inactive">Inactive</option>
+      <option value="Draft">Draft</option>
+      <option value="Suspended">Suspended</option>
+    </select>
+
+    <select class="form-control" (change)="onYearChange($event)" style="max-width: 150px;">
+      <option value="">Financial Year</option>
+      <option value="2025-2026">2025-2026</option>
+      <option value="2026-2027">2026-2027</option>
+    </select>
+
+    <button class="btn btn-primary" style="padding: 8px 16px;">Search</button>
+    <button class="btn btn-secondary" style="padding: 8px 16px;" (click)="resetFilters()">Reset</button>
+  </div>
+
+</app-master-list>

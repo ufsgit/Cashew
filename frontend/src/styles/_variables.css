@@ -1,0 +1,120 @@
+/* ============================================================
+   Cashew ERP — Design Tokens (LIGHT THEME)
+   Professional ERP light color system — TallyPrime inspired
+   ============================================================ */
+
+:root {
+  /* ── Primary Brand ── */
+  --clr-primary:       #ab7141;
+  --clr-primary-dark:  #9f6d48;
+  --clr-primary-light: #9c8774;
+  --clr-accent:        #d48a3a;
+  --clr-accent-hover:  #c58342;
+
+  /* ── Surface / Background ── */
+  --clr-bg-app:        #f7f4ef;
+  --clr-bg-surface:    #ffffff;
+  --clr-bg-panel:      #fcfaf7;
+  --clr-bg-card:       #ffffff;
+  --clr-bg-input:      #ffffff;
+  --clr-bg-hover:      #f3ece4;
+  --clr-bg-selected:   #e8d8c7;
+  --clr-bg-gateway:    #faf7f2;
+  --clr-bg-header:     #c89b73;
+
+  /* ── Text ── */
+  --clr-text-primary:  #2d241c;
+  --clr-text-secondary:#5a4a3c;
+  --clr-text-muted:    #8a7b6d;
+  --clr-text-label:    #6b5d50;
+  --clr-text-accent:   #9c5b17;
+  --clr-text-link:     #8c5e3c;
+  --clr-text-white:    #ffffff;
+  --clr-text-inverse:  #ffffff;
+  --clr-text-on-header:#ffffff;
+
+  /* ── State Colors ── */
+  --clr-success:       #166534;
+  --clr-success-light: #22c55e;
+  --clr-warning:       #92400e;
+  --clr-warning-light: #f59e0b;
+  --clr-error:         #b91c1c;
+  --clr-error-light:   #ef4444;
+  --clr-info:          #2563eb;
+
+  /* ── Borders ── */
+  --clr-border:        #e3d3c4;
+  --clr-border-light:  #f2ede7;
+  --clr-border-focus:  #b6845b;
+  --clr-border-input:  #d2c2b1;
+
+  /* ── RHS Panel ── */
+  --clr-rhs-bg:        #faf8f5;
+  --clr-rhs-key-bg:    #ffffff;
+  --clr-rhs-key-label: #8c5e3c;
+  --clr-rhs-border:    #e3d3c4;
+
+  /* ── Grid / Table ── */
+  --clr-grid-header:   #c89b73;
+  --clr-grid-row-even: #ffffff;
+  --clr-grid-row-odd:  #faf8f5;
+  --clr-grid-row-hover:#f3ece4;
+  --clr-grid-active:   #e8d8c7;
+
+  /* ── Tally Menu & Badges ── */
+  --clr-tally-menu-bg:     #ffffff;
+  --clr-tally-menu-border: rgba(182, 132, 91, 0.15);
+  --clr-tally-menu-hover:  #f7eadf;
+  --clr-hotkey:            #c25b2d;
+  --clr-hotkey-hover:      #9d421a;
+
+  /* ── Spacing — Dense ERP ── */
+  --space-0:   0px;
+  --space-1:   2px;
+  --space-2:   4px;
+  --space-3:   6px;
+  --space-4:   8px;
+  --space-5:   10px;
+  --space-6:   12px;
+  --space-8:   16px;
+  --space-10:  20px;
+  --space-12:  24px;
+  --space-16:  32px;
+
+  /* ── Typography ── */
+  --font-family:       'Inter', 'Segoe UI', sans-serif;
+  --font-mono:         'JetBrains Mono', 'Consolas', monospace;
+  --font-size-xs:      11px;
+  --font-size-sm:      12px;
+  --font-size-base:    13px;
+  --font-size-md:      14px;
+  --font-size-lg:      16px;
+  --font-size-xl:      18px;
+  --font-size-2xl:     22px;
+  --font-weight-normal:400;
+  --font-weight-medium:500;
+  --font-weight-semi:  600;
+  --font-weight-bold:  700;
+
+  /* ── Layout Dimensions ── */
+  --toolbar-height:    38px;
+  --gateway-nav-height:36px;
+  --statusbar-height:  22px;
+  --rhs-panel-width:   190px;
+  --sidebar-width:     240px;
+  --gateway-menu-width:300px;
+
+  /* ── Radius ── */
+  --radius-sm:  4px;
+  --radius-md:  12px;
+  --radius-lg:  20px;
+
+  /* ── Shadows ── */
+  --shadow-sm:  0 2px 8px rgba(0,0,0,0.04);
+  --shadow-md:  0 8px 24px rgba(0,0,0,0.08);
+  --shadow-lg:  0 16px 48px rgba(0,0,0,0.12);
+
+  /* ── Transitions ── */
+  --transition-fast:  80ms ease;
+  --transition-base:  150ms ease;
+}

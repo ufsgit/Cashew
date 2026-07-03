@@ -1,0 +1,161 @@
+<div class="page-container">
+  <header class="page-header">
+    <div class="header-title">
+      <h1>{{ pageTitle() }}</h1>
+      <p>{{ pageDescription() }}</p>
+    </div>
+    <div class="header-actions">
+      <button class="btn btn-secondary">↻ Refresh</button>
+      <button class="btn btn-secondary">↓ Import</button>
+      <button class="btn btn-secondary">↑ Export</button>
+      <button class="btn btn-primary" (click)="onCreate()">{{ createButtonLabel() }}</button>
+    </div>
+  </header>
+
+  @if (loading()) {
+    <div class="summary-cards">
+      @for (i of [1,2,3,4]; track i) {
+        <div class="card skeleton">
+          <div class="card-icon skeleton"></div>
+          <div class="card-content" style="width: 100px">
+            <div class="sk-text skeleton"></div>
+            <div class="sk-text skeleton" style="width: 60%"></div>
+          </div>
+        </div>
+      }
+    </div>
+  } @else {
+    <!-- SUMMARY CARDS -->
+    <div class="summary-cards">
+      @for (card of summaryCards(); track card.label) {
+        <div class="card">
+          <div class="card-icon" [ngClass]="card.iconColorClass">{{ card.icon }}</div>
+          <div class="card-content">
+            <span class="card-value">{{ card.value }}</span>
+            <span class="card-label">{{ card.label }}</span>
+          </div>
+        </div>
+      }
+    </div>
+  }
+
+  <div class="main-content">
+    <div class="table-panel">
+      
+      <!-- INJECTED TOOLBAR/FILTER BAR -->
+      <ng-content select="[toolbar]"></ng-content>
+      
+      <div class="table-container" [class.loading]="loading()">
+        
+        @if (loading()) {
+          <div class="loading-overlay">
+            <div class="spinner"></div>
+            <span>Loading Data...</span>
+          </div>
+        }
+        
+        <table class="erp-table">
+          <thead>
+            <tr>
+              <!-- Checkbox column -->
+              <th style="width: 40px; text-align: center; border-right: none;">
+                <input type="checkbox" 
+                       [checked]="isAllSelected()"
+                       [indeterminate]="isIndeterminate()"
+                       (change)="toggleAll($event)">
+              </th>
+              
+              @for (col of columns(); track col.key) {
+                <th [class.sticky-action-cell]="col.type === 'action'"
+                    [style.text-align]="col.type === 'action' ? 'center' : 'left'">
+                  {{ col.header }}
+                </th>
+              }
+            </tr>
+          </thead>
+          <tbody>
+            @if (data().length === 0 && !loading()) {
+              <tr>
+                <td [attr.colspan]="columns().length + 1" class="empty-state">
+                  <div class="empty-content">
+                    <span class="empty-icon">📬</span>
+                    <h3>{{ emptyMessage() }}</h3>
+                    <p>{{ emptySubMessage() }}</p>
+                    <button class="btn btn-primary" (click)="onCreate()">{{ createButtonLabel() }}</button>
+                  </div>
+                </td>
+              </tr>
+            } @else {
+              @for (row of data(); track row) {
+                <tr (click)="rowClick.emit(row)" [class.selected]="isRowSelected(row)">
+                  <!-- Checkbox cell -->
+                  <td style="text-align: center; border-right: none;" (click)="$event.stopPropagation()">
+                    <input type="checkbox" 
+                           [checked]="isRowSelected(row)"
+                           (change)="toggleRow(row, $event)">
+                  </td>
+                  
+                  @for (col of columns(); track col.key) {
+                    <td [class.sticky-action-cell]="col.type === 'action'"
+                        [style.text-align]="col.type === 'action' ? 'center' : 'left'">
+                      
+                      @if (col.type === 'badge' && col.badgeConfig) {
+                        <span class="badge" [ngClass]="col.badgeConfig[row[col.key] | uppercase] || 'badge-default'">
+                          {{ row[col.key] }}
+                        </span>
+                      } @else if (col.type === 'action') {
+                        <div class="action-buttons">
+                          <button class="btn-icon view" (click)="onView(row, $event)" title="View">👁️</button>
+                          <button class="btn-icon edit" (click)="onEdit(row, $event)" title="Edit">✏️</button>
+                          <button class="btn-icon delete" (click)="onDelete(row, $event)" title="Delete">🗑️</button>
+                          <button class="btn-icon more" (click)="$event.stopPropagation()" title="More">⋮</button>
+                        </div>
+                      } @else {
+                        {{ row[col.key] }}
+                      }
+                      
+                    </td>
+                  }
+                </tr>
+              }
+            }
+          </tbody>
+        </table>
+      </div>
+    
+      <!-- Pagination injected or default fallback -->
+      <ng-content select="[pagination]"></ng-content>
+      
+      <!-- Fallback Pagination if nothing injected -->
+      <div class="pagination" *ngIf="data().length > 0">
+        <div>
+          Rows per page: 
+          <div class="custom-select-wrapper" style="position: relative; display: inline-block; margin-left: 8px;">
+            <button class="pagination-select" 
+                    (click)="isPageSizeOpen = !isPageSizeOpen" 
+                    (blur)="isPageSizeOpen = false"
+                    style="padding: 4px; min-width: 60px;">
+              {{ selectedPageSize }}
+            </button>
+            
+            @if (isPageSizeOpen) {
+              <div class="custom-select-options">
+                <div class="option-item" [class.active]="selectedPageSize === 25" (mousedown)="selectPageSize(25)">25</div>
+                <div class="option-item" [class.active]="selectedPageSize === 50" (mousedown)="selectPageSize(50)">50</div>
+                <div class="option-item" [class.active]="selectedPageSize === 100" (mousedown)="selectPageSize(100)">100</div>
+              </div>
+            }
+          </div>
+        </div>
+        <div>
+          Showing 1 to {{ data().length }} of {{ totalRecords() || data().length }} entries
+          <div class="pagination-controls" style="display: inline-flex; margin-left: 16px; gap: 4px;">
+            <button class="page-btn text-btn" disabled>Prev</button>
+            <button class="page-btn active">1</button>
+            <button class="page-btn text-btn">Next</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

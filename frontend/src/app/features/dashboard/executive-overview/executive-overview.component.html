@@ -1,0 +1,119 @@
+<div class="dashboard-container" *ngIf="dashboardService.data() as data">
+  <!-- Top Area -->
+  <header class="dashboard-header">
+    <div class="header-left">
+      <h1 class="greeting">Good Morning,</h1>
+      <h2 class="company-name">Cashew Enterprises Ltd.</h2>
+      <div class="header-meta">
+        <span class="meta-item">FY: 2026-27</span>
+        <span class="meta-item">{{ today | date:'mediumDate' }}</span>
+        <span class="meta-item branch">HQ - Mumbai</span>
+      </div>
+    </div>
+    
+    <div class="header-right">
+      <button class="icon-btn" (click)="dashboardService.refresh()" title="Refresh Dashboard">
+        <span class="icon">↻</span>
+      </button>
+      <button class="icon-btn notification" title="Notifications">
+        <span class="icon">🔔</span>
+        <span class="badge">3</span>
+      </button>
+      <div class="user-profile">
+        <div class="avatar">AD</div>
+        <div class="user-info">
+          <span class="user-name">Admin</span>
+          <span class="user-role">Director</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Section 1: Executive KPIs -->
+  <section class="dashboard-section">
+    <h3 class="section-title">Financial & Health Overview</h3>
+    <div class="kpi-grid">
+      @for (metric of data.kpis; track metric.id) {
+        <app-kpi-card [metric]="metric"></app-kpi-card>
+      }
+    </div>
+  </section>
+
+  <div class="main-grid">
+    <!-- Left Column: Visualizations -->
+    <div class="grid-col main-content">
+      
+      <!-- Charts Row -->
+      <div class="widget-row">
+        <div class="flex-2">
+          <app-chart-widget title="Revenue Trend (MTD)" [data]="data.revenueChart"></app-chart-widget>
+        </div>
+        <div class="flex-1">
+          <app-chart-widget title="Sales by Category" [data]="data.salesByCategory"></app-chart-widget>
+        </div>
+      </div>
+
+      <!-- Performance Widgets Row -->
+      <section class="dashboard-section mt-4">
+        <div class="widget-row performance-row">
+          <div class="card flex-1">
+            <h4 class="card-title">Top Performing Regions</h4>
+            <div class="list-group">
+              @for (item of data.topPerformingRegions; track item.region) {
+                <div class="list-item">
+                  <span class="item-label">{{ item.region }}</span>
+                  <span class="item-value">{{ item.sales }}</span>
+                </div>
+              }
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </div>
+
+    <!-- Right Column: Alerts & Actionable Data -->
+    <div class="grid-col side-content">
+      
+      <!-- High Level Alerts -->
+      <div class="card alerts-card">
+        <div class="card-header">
+          <h3>Critical Executive Alerts</h3>
+          <span class="badge count">{{ data.alerts.length }}</span>
+        </div>
+        <div class="card-body scrollable">
+          <div class="alert-list">
+            @for (alert of data.alerts; track alert.id) {
+              <div class="alert-item" [ngClass]="alert.type">
+                <div class="alert-icon">!</div>
+                <div class="alert-content">
+                  <div class="alert-title">{{ alert.title }}</div>
+                  <div class="alert-desc">{{ alert.description }}</div>
+                  <div class="alert-time">{{ alert.time }}</div>
+                </div>
+              </div>
+            }
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="dashboard-footer mt-4">
+    <div class="footer-item">Version: 2.4.1</div>
+    <div class="footer-item">Database: Production</div>
+    <div class="footer-item">FY: 2026-27</div>
+    <div class="footer-item">Last Sync: Just now</div>
+    <div class="footer-item status-ok">
+      <span class="status-dot"></span> Server Online
+    </div>
+  </footer>
+</div>
+
+<!-- Loading State -->
+<div class="loading-state" *ngIf="dashboardService.isLoading()">
+  <div class="spinner"></div>
+  <p>Loading Executive Data...</p>
+</div>

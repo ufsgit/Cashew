@@ -1,0 +1,29 @@
+<app-master-list
+  pageTitle="Warehouse Management"
+  pageDescription="Manage all storage locations, capacities, and managers."
+  [summaryCards]="summaryCards()"
+  [data]="filteredWarehouses()"
+  [columns]="warehouseColumns"
+  [loading]="loading()"
+  emptyMessage="No Warehouses Found"
+  emptySubMessage="Get started by creating your first warehouse."
+  createButtonLabel="+ New Warehouse"
+  (createClick)="newWarehouse()"
+  (view)="viewWarehouse($event)"
+  (edit)="editWarehouse($event)"
+  (delete)="deleteWarehouse($event)"
+  (rowClick)="viewWarehouse($event)">
+
+  <!-- FILTER BAR -->
+  <div toolbar class="filter-bar">
+    <input type="text" class="form-control" placeholder="Search Warehouse..." [value]="searchTerm()" (input)="onSearch($event)">
+    <select class="form-control" (change)="onStatusFilter($event)">
+      <option value="">All Status</option>
+      <option value="Active">Active</option>
+      <option value="Inactive">Inactive</option>
+    </select>
+    <button class="btn btn-primary" style="padding: 8px 16px;">Search</button>
+    <button class="btn btn-secondary" style="padding: 8px 16px;" (click)="resetFilters()">Reset</button>
+  </div>
+
+</app-master-list>

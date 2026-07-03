@@ -1,0 +1,12 @@
+/* Cashew ERP — Global Styles Entry Point */
+@import './styles/_variables.css';
+@import './styles/_typography.css';
+@import './styles/_grid.css';
+@import './styles/_tally-theme.css';
+
+/* ── Reset body ── */
+html, body {
+  height: 100%;
+  width: 100%;
+  overflow: hidden;
+}
